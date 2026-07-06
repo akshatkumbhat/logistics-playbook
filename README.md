@@ -4,6 +4,8 @@
 > interview-ready for an **Application Support & Continuous Improvement
 > Coordinator** role in supply-chain / manufacturing IT.
 
+**🌐 Live demo: [akshatkumbhat.github.io/logistics-playbook](https://akshatkumbhat.github.io/logistics-playbook/)**
+
 Everything you need to break into supply-chain IT support — in one place, so you
 don't have to stitch it together from a dozen tabs. Nine guided modules cover
 the job itself, ITIL/ITSM applied to logistics, the incident/problem/change/
@@ -179,16 +181,22 @@ Simplilearn, ServiceNow Developer, Coursera, edX, etc.) open in a new tab.
 
 ## Deployment
 
-The build output in `dist/` is static and can be hosted anywhere — e.g. GitHub
-Pages, Netlify, Vercel, Cloudflare Pages, or any static file server.
+This repo auto-deploys to **GitHub Pages** on every push to `main` via
+[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which builds the
+site and publishes `dist/`. The live site:
+
+> **https://akshatkumbhat.github.io/logistics-playbook/**
+
+Because Pages serves from a project sub-path, `vite.config.js` sets
+[`base`](https://vite.dev/config/shared-options.html#base) to
+`/logistics-playbook/` for production builds (dev still serves from `/`).
+
+The build output is plain static assets, so it can also be hosted on Netlify,
+Vercel, Cloudflare Pages, or any static file server:
 
 ```bash
 npm run build      # produces ./dist
 ```
-
-> If deploying under a sub-path (e.g. GitHub Pages project sites), set Vite's
-> [`base`](https://vite.dev/config/shared-options.html#base) option in
-> `vite.config.js` accordingly.
 
 ## Roadmap / ideas
 
